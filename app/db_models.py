@@ -41,3 +41,31 @@ class Claim(Base):
     customer_id = Column(Integer, ForeignKey("customers.id"))
 
     customer = relationship("Customer", back_populates="claims")
+
+
+class PendingClaim(Base):
+    __tablename__ = "pending_claims"
+
+    approval_id = Column(String, primary_key=True, index=True)
+
+    customer_id = Column(
+        Integer,
+        ForeignKey("customers.id"),
+        nullable=False
+    )
+
+    claim_type = Column(String, nullable=False)
+    incident = Column(Text, nullable=False)
+    confidence = Column(Float, default=0.0)
+
+    status = Column(
+        String,
+        default="awaiting_approval",
+        nullable=False
+    )
+
+    claim_id = Column(
+        Integer,
+        ForeignKey("claims.id"),
+        nullable=True
+    )

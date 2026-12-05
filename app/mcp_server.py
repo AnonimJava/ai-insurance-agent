@@ -5,7 +5,7 @@ from app.db_tools import (
     get_customer,
     get_policy,
     get_claim_history,
-    create_claim
+    prepare_claim
 )
 
 mcp = FastMCP("Insurance Agent")
@@ -30,18 +30,23 @@ def check_claim_history(email: str) -> list:
 
 
 @mcp.tool()
-def register_insurance_claim(
+def prepare_insurance_claim(
     email: str,
     claim_type: str,
     incident: str,
     confidence: float
 ) -> dict:
-    """Register a new insurance claim for an existing customer."""
-    return create_claim(
-        email,
-        claim_type,
-        incident,
-        confidence
+    """
+    Prepare an insurance claim for customer approval.
+
+    This tool does not register the actual claim.
+    The customer must explicitly approve it through the backend.
+    """
+    return prepare_claim(
+        email=email,
+        claim_type=claim_type,
+        incident=incident,
+        confidence=confidence
     )
 
 
